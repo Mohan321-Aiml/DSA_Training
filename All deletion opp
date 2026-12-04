@@ -1,0 +1,70 @@
+import java.util.Scanner;
+
+class delation {
+
+    public static int deleteAtMiddle(int n, int[] arr, int index) {
+
+        for (int i = index; i < n - 1; i++) {
+            arr[i] = arr[i + 1];
+        }
+
+        return n - 1;
+    }
+
+    public static int deleteAtBeginning(int n, int[] arr) {
+
+        for (int i = 0; i < n - 1; i++) {
+            arr[i] = arr[i + 1];
+        }
+n  
+        return n - 1;
+    }
+
+    public static int deleteAtEnd(int n, int[] arr) {
+
+        return n - 1;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[100];
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+        System.out.print("Enter index to delete: ");
+        int index = sc.nextInt();
+        if (index >= 0 && index < n) {
+
+            n = deleteAtMiddle(n, arr, index);
+
+            System.out.println("After Middle Deletion:");
+
+            for (int i = 0; i < n; i++) {
+                System.out.print(arr[i] + " ");
+            }
+
+        } else {
+            System.out.println("Invalid index");
+        }
+
+        n = deleteAtBeginning(n, arr);
+        System.out.println("\nAfter Beginning Deletion:");
+        for (int i = 0; i < n; i++) {
+            System.out.print(arr[i] + " ");
+        }
+        n = deleteAtEnd(n, arr);
+        System.out.println("\nAfter End Deletion:");
+
+        for (int i = 0; i < n; i++) {
+            System.out.print(arr[i] + " ");
+        }
+        sc.close();
+    }
+}
+
