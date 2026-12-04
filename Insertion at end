@@ -1,0 +1,63 @@
+import java.util.*;
+
+public class practice {
+
+    class Node {
+        int data;
+        Node next;
+
+        Node(int data) {
+            this.data = data;
+            this.next = null;
+        }
+    }
+
+    Node head;
+
+    void insertAtend(int data) {
+        Node newnode = new Node(data);
+
+        if (head == null) {
+            head = newnode;
+            return;
+        }
+
+        Node temp = head;
+
+        while (temp.next != null) {
+            temp = temp.next;
+        }
+        temp.next = newnode;
+    }
+
+    void display() {
+        Node temp = head;
+
+        while (temp != null) {
+            System.out.print(temp.data + " -> ");
+            temp = temp.next;
+        }
+
+        System.out.println("NULL");
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        practice list = new practice();
+
+        System.out.println("Enter 8 elements:");
+
+        int i = 0;
+        while (i < 8) {
+            int data = sc.nextInt();
+            list.insertAtend(data);
+            i++;
+        } 
+
+        
+        System.out.println("Linked List:");
+        list.display();
+
+        sc.close();
+    }
+}
